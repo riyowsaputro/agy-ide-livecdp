@@ -6,6 +6,16 @@ Inspired by [`Riccardo-Vecchi/antigravity-plugin`](https://github.com/Riccardo-V
 
 ---
 
+## Preview
+
+| Live Agent Model Selector & Cosmic Effort Slider (CDP Mode) | Appearance Control Center — Models Studio (Native Mode) |
+| :---: | :---: |
+| ![Live Agent Model Selector & Cosmic Thinking Effort Slider](./docs/previews/agent-model-selector.png) | ![Appearance Control Center Models Studio & Usage Rings](./docs/previews/control-center-models.png) |
+
+*Left: Periodic element badges (`10Ne`, `6C`, `1H`), compact typography, and real-time draggable cosmic `Thinking effort` slider injected live inside Antigravity IDE's main agent window. Right: Native `.vsix` studio preview, quota rings, and animation controls.*
+
+---
+
 ## Features & Operating Modes
 
 | Capability | Native Mode (`.vsix` only) | Live CDP Mode (`.vsix` + CDP Companion) |
@@ -85,6 +95,10 @@ flowchart TD
 ├── README.md
 ├── package.json                    # npm workspaces & monorepo scripts
 ├── tsconfig.base.json              # Strict TypeScript base config
+├── docs/
+│   └── previews/                   # Live IDE preview screenshots for README
+│       ├── agent-model-selector.png
+│       └── control-center-models.png
 ├── scripts/
 │   ├── clean.mjs                   # Removes dist/, staged companion/, and stray .vsix files
 │   └── package-vsix.mjs            # Builds dist/antigravity-ide-appearance-<version>.vsix
