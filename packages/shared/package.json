@@ -1,0 +1,20 @@
+{
+  "name": "@agide-appearance/shared",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Shared core utilities, schemas, and telemetry readers for Antigravity IDE Appearance",
+  "license": "0BSD",
+  "main": "./dist/index.cjs",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node build.mjs"
+  }
+}

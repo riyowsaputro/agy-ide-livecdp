@@ -1,0 +1,178 @@
+{
+  "name": "antigravity-ide-appearance",
+  "displayName": "Antigravity IDE Appearance",
+  "publisher": "local",
+  "version": "0.3.1",
+  "description": "Project identity tinting, live context-budget & swarm status bar utilities, and optional CDP chrome enhancements for Antigravity IDE",
+  "license": "0BSD",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riyowsaputro/agy-ide-livecdp"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Antigravity Appearance Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/antigravity-appearance-dark.json"
+      },
+      {
+        "label": "Antigravity Appearance Light",
+        "uiTheme": "vs",
+        "path": "./themes/antigravity-appearance-light.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-appearance",
+          "title": "Appearance",
+          "icon": "media/appearance-icon.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "antigravity-appearance-agent",
+          "title": "Model Appearance",
+          "icon": "media/appearance-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-appearance": [
+        {
+          "type": "webview",
+          "id": "agideAppearance.controlCenter",
+          "name": "Appearance Control Center"
+        }
+      ],
+      "antigravity-appearance-agent": [
+        {
+          "type": "webview",
+          "id": "agideAppearance.agentModelsView",
+          "name": "Cosmic Model Preview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agideAppearance.openPanel",
+        "title": "Appearance: Open Control Center"
+      },
+      {
+        "command": "agideAppearance.openModelsTab",
+        "title": "Appearance: Open Model Appearance Studio"
+      },
+      {
+        "command": "agideAppearance.pickProjectAppearance",
+        "title": "Appearance: Pick Project Color & Icon"
+      },
+      {
+        "command": "agideAppearance.resetProjectAppearance",
+        "title": "Appearance: Reset Project Appearance"
+      },
+      {
+        "command": "agideAppearance.toggleSidebarMode",
+        "title": "Appearance: Cycle Sidebar Layout Mode (CDP)"
+      },
+      {
+        "command": "agideAppearance.refreshUtilities",
+        "title": "Appearance: Refresh Context Budget & Swarm Status"
+      },
+      {
+        "command": "agideAppearance.setupCdpCompanion",
+        "title": "Appearance: Install / Launch Optional CDP Companion"
+      },
+      {
+        "command": "agideAppearance.stopCdpCompanion",
+        "title": "Appearance: Stop Optional CDP Companion"
+      },
+      {
+        "command": "agideAppearance.restartIdeWithCdp",
+        "title": "Appearance: Restart Antigravity IDE with Live Agent UI (CDP)"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity IDE Appearance",
+      "properties": {
+        "agideAppearance.project.autoTint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically apply saved project color tinting to workbench.colorCustomizations when a workspace opens."
+        },
+        "agideAppearance.project.defaultIntensity": {
+          "type": "string",
+          "enum": [
+            "subtle",
+            "balanced",
+            "vivid"
+          ],
+          "default": "balanced",
+          "description": "Default tint intensity used when picking or initializing a project appearance."
+        },
+        "agideAppearance.statusBar.showProjectIdentity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the active project identity (icon/emoji and name) in the status bar."
+        },
+        "agideAppearance.statusBar.showContextBudget": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show live calibrated context-budget utilization in the status bar."
+        },
+        "agideAppearance.statusBar.showSwarmAndModel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the active model, effort level, and swarm worker status in the status bar."
+        },
+        "agideAppearance.statusBar.showCdpHealth": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CDP companion connection health (Native Mode vs CDP Connected) in the status bar."
+        },
+        "agideAppearance.utilities.pollIntervalMs": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 250,
+          "maximum": 60000,
+          "description": "Polling interval in milliseconds for transcript context-budget and swarm telemetry while window is focused."
+        },
+        "agideAppearance.cdp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable optional CDP companion status monitoring and Chrome/Sidebar controls."
+        },
+        "agideAppearance.cdp.companionPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to the CDP companion directory containing windows/{install,launch,stop}.ps1."
+        },
+        "agideAppearance.cdp.ideExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to Antigravity IDE.exe passed to the CDP companion installer if not in the default LocalAppData location."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package:vsix": "npx @vscode/vsce package --no-dependencies"
+  }
+}
