@@ -91,7 +91,7 @@ flowchart TD
 ├── .editorconfig
 ├── .gitignore
 ├── CHANGELOG.md
-├── LICENSE                         # 0BSD
+├── LICENSE                         # MIT
 ├── README.md
 ├── package.json                    # npm workspaces & monorepo scripts
 ├── tsconfig.base.json              # Strict TypeScript base config
@@ -286,5 +286,6 @@ Get-ChildItem "packages\cdp-companion\windows\*.ps1" | ForEach-Object {
 
 ## License & Acknowledgments
 
-- Licensed under **0BSD** — see [LICENSE](./LICENSE).
+- Licensed under the **MIT License** — see [LICENSE](./LICENSE).
 - Inspired by [`Riccardo-Vecchi/antigravity-plugin`](https://github.com/Riccardo-Vecchi/antigravity-plugin).
+- *Disclaimer: Unofficial community project; not affiliated with or endorsed by Google, Anthropic, or OpenAI. All product names and trademarks belong to their respective owners.*

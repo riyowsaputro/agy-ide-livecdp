@@ -4,7 +4,7 @@
   "publisher": "local",
   "version": "0.3.1",
   "description": "Project identity tinting, live context-budget & swarm status bar utilities, and optional CDP chrome enhancements for Antigravity IDE",
-  "license": "0BSD",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/riyowsaputro/agy-ide-livecdp"

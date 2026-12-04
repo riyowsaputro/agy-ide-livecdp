@@ -3,7 +3,7 @@
   "version": "0.3.1",
   "private": true,
   "description": "Project identity, context budget, swarm status, animated cosmic model UI, and optional CDP appearance enhancements for Antigravity IDE",
-  "license": "0BSD",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/riyowsaputro/agy-ide-livecdp"

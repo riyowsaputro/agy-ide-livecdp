@@ -3,6 +3,7 @@
   "version": "0.3.1",
   "private": true,
   "description": "Zero-dependency CDP companion for Antigravity IDE Appearance",
+  "license": "MIT",
   "main": "./src/launcher.cjs",
   "bin": {
     "agide-appearance-companion": "./src/launcher.cjs"
